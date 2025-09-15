@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Educational Kits - History of Computers</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('web6pic.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+
+    .header {
+      background-color: rgba(0, 51, 102, 0.85);
+      padding: 20px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      backdrop-filter: blur(6px);
+    }
+
+    .form-box {
+      max-width: 500px;
+      margin: 40px auto;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+      color: #f5b500;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #f5b500;
+      color: black;
+      padding: 12px;
+      margin-top: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #d99a00;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      color: #00ffcc;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">💻 Order Educational Kits - History of Computers</div>
+
+<div class="form-box">
+  <h2>Select Your Educational Kits</h2>
+
+  <label>ENIAC Model Kit (₹400)</label>
+  <input type="number" class="kit" id="eniac" placeholder="0" data-price="400">
+
+  <label>Turing Logic Puzzle (₹300)</label>
+  <input type="number" class="kit" id="turing" placeholder="0" data-price="300">
+
+  <label>Apple I DIY Kit (₹500)</label>
+  <input type="number" class="kit" id="apple" placeholder="0" data-price="500">
+
+  <label>Linux Source Kit (₹250)</label>
+  <input type="number" class="kit" id="linux" placeholder="0" data-price="250">
+
+  <button id="calculateBtn">Calculate Total</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $("#calculateBtn").click(function () {
+      let total = 0;
+
+      $(".kit").each(function () {
+        let qty = parseInt($(this).val()) || 0;
+        let price = parseInt($(this).data("price"));
+        total += qty * price;
+      });
+
+      $("#result").html(`
+        ✅ <strong>Order Placed Successfully!</strong><br>Total Amount: ₹${total}
+      `);
+    });
+  });
+</script>
+
+</body>
+</html>
